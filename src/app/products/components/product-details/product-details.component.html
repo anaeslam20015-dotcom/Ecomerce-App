@@ -1,0 +1,23 @@
+<div class="container">
+  @if (product) {
+    <div class="row">
+      <div class="col-12 col-lg-3 col-md-4 col-sm-6"></div>
+      <div class="left">
+        <img [src]="product.images[0]" alt="ERROR" class="" />
+      </div>
+      <div class="right">
+        <h3><span class="text-white">Title </span> : {{ product.title }}</h3>
+        <p><span class="text-white">Price</span> : {{ product.price }} EGP</p>
+        <p>
+          <span class="text-white">Description </span> :
+          {{ product.description }}
+        </p>
+        <button class="btn btn-primary w-100" routerLink="/products">Back</button>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center w-100 mt-5 my-5">
+      <app-spinner></app-spinner>
+    </div>
+  }
+</div>

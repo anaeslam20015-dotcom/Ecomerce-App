@@ -1,0 +1,45 @@
+<div class="container">
+  @if (data) {
+    <div class="card bg-dark text-white h-100 rounded-4">
+      <img
+        class="card-img-top product-img rounded-top-4"
+        [src]="data.images[0]"
+        [alt]="data.title"
+      />
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title bg-primary text-white text-center p-2 rounded-3">
+          {{ data.title }}
+        </h5>
+        <p class="card-text bg-black text-white text-center p-1 py-2 rounded-3">
+          Price: {{ data.price | currency: " EGP " }}
+        </p>
+        <button class="btn btn-info my-3" [routerLink]="['/product', data.id]">
+          Details
+        </button>
+        @if (btnSwitch) {
+          <button
+            href="#"
+            class="btn btn-light text-dark w-100 rounded-3"
+            (click)="btnloading()"
+          >
+            Add to Card
+          </button>
+        } @else {
+          <div class="d-flex justify-content-center w-100 text-center">
+            <input
+              type="number"
+              class="form-control text-center w-50 me-2"
+              [(ngModel)]="amount"
+            />
+            <button
+              class="btn btn-info text-black w-50"
+              (click)="updata(data); btnloading()"
+            >
+              Add
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

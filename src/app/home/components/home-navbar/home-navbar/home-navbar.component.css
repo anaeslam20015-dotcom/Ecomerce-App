@@ -1,0 +1,20 @@
+.logo {
+  width: 60px;
+  border-radius: 50%;
+  transition: 0.2s;
+  background-color: white;
+}
+.logo:hover {
+  background-color: #5ea0ad;
+}
+.btn {
+  width: 90%;
+  background-color: #5ea0ad;
+  text-align: center;
+  border-radius: 25px;
+  margin-left: 25px;
+  transition: 0.3s;
+}
+.btn:hover {
+  background-color: rgb(53, 106, 111);
+}

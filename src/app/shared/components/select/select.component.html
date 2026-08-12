@@ -1,0 +1,7 @@
+<label for="categor" class="mb-2">{{ title }} : </label>
+<select id="categor" class="form-control" (change)="ReceiveCategories($event)">
+  <option value="All">All</option>
+  @for (item of data; track item.id) {
+    <option [value]="item.id">{{ item.name }}</option>
+  }
+</select>

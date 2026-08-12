@@ -1,0 +1,57 @@
+.one {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 105vh;
+}
+.container {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  width: 35%;
+  height: auto;
+  background: linear-gradient(135deg, #347c8e, #2a5d6b);
+  color: white;
+  gap: 25px;
+  padding: 25px;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  border-top-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+  transition: 0.4s;
+}
+.container:hover {
+  box-shadow: 0px 3px 7px 3px black;
+  border-top-right-radius: 35px;
+  border-bottom-left-radius: 35px;
+  border-top-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+input:focus {
+  box-shadow: 1px 1px 1px 1px black;
+}
+.validators p {
+  color: red;
+}
+.dont{
+  cursor: pointer;
+  transition: 0.4s;
+}
+.dont:hover{
+  color: black;
+}
+@media (max-width: 805px) {
+  .container {
+    width: 50%;
+  }
+}
+@media (max-width: 530px) {
+  .container {
+    width: 70%;
+  }
+}
+@media (max-width: 350px) {
+  .container {
+    width: 85%;
+  }
+}

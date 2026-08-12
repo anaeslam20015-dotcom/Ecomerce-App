@@ -1,0 +1,52 @@
+<!-- <nav>
+  <app-navbar></app-navbar>
+</nav> -->
+<div class="container">
+  <!-- Profile Card -->
+  <div class="profile-card mt-5">
+    <div class="profile-image">
+      <img src="assets/images/images-removebg-preview.png" alt="User" />
+    </div>
+    <h1>Welcome back! 👋</h1>
+    <p class="welcome-text">We're happy to see you again</p>
+    <div class="line"></div>
+    <h2>{{ user?.displayName }}</h2>
+    <p class="email">
+      {{ user?.email }}
+    </p>
+    <button class="logout-btn" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
+  </div>
+  <!-- Quick Access -->
+  <div class="quick-section mb-5">
+    <h2>Quick Access : </h2>
+    <div class="quick-cards" routerLink="/carts">
+      <!-- Products -->
+      <div class="quick-card products" routerLink="/products">
+        <div class="icon">
+          <img
+            class="product-icon"
+            src="assets/images/product.png"
+            alt="product-icon"
+          />
+        </div>
+        <div>
+          <h3>Products</h3>
+          <p>Browse all products</p>
+        </div>
+      </div>
+      <!-- Cart -->
+      <div class="quick-card cart" routerLink="/carts">
+        <div class="icon">
+          <img class="cart-icon" src="assets/images/cart.png" alt="cart-icon" />
+        </div>
+        <div>
+          <h3>Cart</h3>
+          <p>View your cart</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

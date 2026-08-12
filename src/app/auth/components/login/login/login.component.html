@@ -1,0 +1,66 @@
+<section class="one">
+  @if (!loading) {
+    <div class="container">
+      <div class="header">
+        <h1 class="">W E L C O ME</h1>
+      </div>
+      <form [formGroup]="UserLogin" (ngSubmit)="login()">
+        <ng-container class="Email">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="Email"
+            [ngClass]="{
+              'border border-danger': Email?.invalid && Email?.touched,
+              'border border-primary': Email?.valid && Email?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (Email?.touched && Email?.hasError("required")) {
+              <p>Email is Required</p>
+            } @else if (Email?.hasError("email")) {
+              <p>Email is Not Validatoin</p>
+            }
+          </div>
+        </ng-container>
+        <ng-container class="Password">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="Password"
+            [ngClass]="{
+              'border border-danger': Password?.invalid && Password?.touched,
+              'border border-primary': Password?.valid && Password?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (Password?.touched && Password?.hasError("required")) {
+              <p>Password is Required</p>
+            } @else if (Password?.hasError("minlength")) {
+              <p>Password must be at least 8 characters or number.</p>
+            }
+          </div>
+        </ng-container>
+        <button
+          class="btn btn-info text-white mb-2 pt-1 pb-1 mt-4 w-100"
+          [disabled]="UserLogin.invalid || loading"
+        >
+          Submit
+        </button>
+      </form>
+      @if (!loading) {
+        <p class="dont" (click)="SiginupPage()">
+          Don't have an account? Create one
+        </p>
+      }
+    </div>
+  } @else {
+    <div class="d-felx g-3 text-ceter">
+      <app-spinner></app-spinner>
+    </div>
+  }
+</section>

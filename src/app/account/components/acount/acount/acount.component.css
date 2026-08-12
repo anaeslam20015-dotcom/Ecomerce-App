@@ -1,0 +1,198 @@
+/* ================= PROFILE ================= */
+
+.profile-card {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  border-radius: 25px;
+  padding: 50px 30px;
+  text-align: center;
+  box-shadow: 0 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  background: #afacac;
+  padding: 10px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: 0.2s;
+}
+.profile-image:hover {
+  background: #454141;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-card h1 {
+  font-size: 35px;
+  margin-bottom: 10px;
+  color: #171717;
+}
+
+.welcome-text {
+  color: #777;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.line {
+  width: 250px;
+  height: 2px;
+  background: #6e7878;
+  border-radius: 10px;
+  margin: 0 auto 25px;
+}
+
+.profile-card h2 {
+  margin-bottom: 8px;
+  font-size: 25px;
+  color: #171717;
+}
+
+.email {
+  color: #777;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+/* ================= LOGOUT ================= */
+
+.logout-btn {
+  width: 280px;
+  padding: 14px;
+  border: 1px solid #ffbaba;
+  border-radius: 12px;
+  background: #fff4f4;
+  color: #ef4444;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* ================= QUICK ACCESS ================= */
+
+.quick-section {
+  max-width: 800px;
+  margin: 45px auto 0;
+}
+
+.quick-section > h2 {
+  margin-bottom: 20px;
+  font-size: 25px;
+  color: #171717;
+}
+
+.quick-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.quick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 25px;
+}
+.icon .product-icon {
+  width: 80px;
+  background-color: #b4afaf;
+  padding: 10px;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+.icon .product-icon:hover {
+  background-color: #edebeb;
+}
+.icon .cart-icon {
+  width: 80px;
+  background-color: #b4afaf;
+  padding: 10px;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+.icon .cart-icon:hover {
+  background-color: #edebeb;
+}
+/* .products .icon {
+  background: #f0ebff;
+  color: #6c3df4;
+}
+
+.cart .icon {
+  background: #e9f9f1;
+  color: #20b26b;
+} */
+
+.quick-card h3 {
+  margin: 0 0 5px;
+  color: #171717;
+  font-size: 19px;
+}
+
+.quick-card p {
+  margin: 0;
+  color: #777;
+}
+
+.arrow {
+  margin-left: auto;
+  color: #777;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 650px) {
+  .account-page {
+    padding: 30px 15px;
+  }
+
+  .profile-card {
+    padding: 35px 20px;
+  }
+
+  .profile-card h1 {
+    font-size: 27px;
+  }
+
+  .quick-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .logout-btn {
+    width: 100%;
+  }
+}

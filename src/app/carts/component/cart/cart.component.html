@@ -1,0 +1,97 @@
+<nav>
+  <app-navbar></app-navbar>
+</nav>
+<div class="container">
+  <div class="cart-page">
+    <h1>Your Cart</h1>
+    @if (order) {
+      <h5 class="alert alert-success text-center rounded-4">
+        Your Order is Successfully Done
+      </h5>
+    }
+
+    <div class="cart-content">
+      <!-- Products -->
+      <div class="products">
+        <!-- Header -->
+        <div class="cart-header">
+          <span>PRODUCT</span>
+          <span>PRICE</span>
+          <span>QUANTITY</span>
+          <span>TOTAL</span>
+        </div>
+
+        <!-- Products -->
+        @for (product of getProducts; track product.item.id) {
+          <div class="cart-item">
+            <div class="product-info">
+              <img
+                [src]="product.item.images[0]"
+                alt="Product"
+                class="rounded-3"
+              />
+              <div>
+                <h3>{{ product.item.title }}</h3>
+                <p>....</p>
+              </div>
+            </div>
+            <div class="price">
+              {{ product.item.price | currency: " EGP " }}
+            </div>
+            <div class="quantity">
+              <button (click)="Minus(product)">-</button>
+              <span>{{ product.quantity }}</span>
+              <!-- <input type="number" [placeholder]="product.quantity" class="form-control w-50 text-center"> -->
+              <button (click)="Plus(product)">+</button>
+            </div>
+            <div class="total">
+              {{ product.item.price * product.quantity | currency: " EGP " }}
+            </div>
+            <button class="remove" (click)="delete(product)">×</button>
+          </div>
+        } @empty {
+          <h4 class="bg-dark text-white text-center p-3 rounded-3 mt-1">
+            Your Cart Is Empty
+          </h4>
+
+          <p class="btn-continue" routerLink="/products">
+            Continue shopping <span>→</span>
+          </p>
+        }
+      </div>
+
+      <!-- Order Summary -->
+      <div class="summary">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-body">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>{{ total | currency: " EGP " }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="coupon">
+            <div class="add">
+              Add coupon code
+              <span>→</span>
+            </div>
+            <span>CVDR4s54</span>
+          </div>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span>{{ total | currency: " EGP " }} </span>
+        </div>
+        <div class="Total-product">
+          <span>Total Item</span>
+          <span>{{ getProducts.length }}</span>
+        </div>
+
+        <button class="checkout" (click)="ORDERNOW()">ORDER NOW</button>
+        <!-- <p class="alert alert-primary mt-4">CHECKOUT Done</p> -->
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<section class="one">
+  @if (!loading) {
+    <div class="container">
+      <div class="header">
+        <h1 class="pt-3">Create An Account</h1>
+        <p class="text-dark">Sign up to start shopping</p>
+      </div>
+      <form [formGroup]="UserSignup" (ngSubmit)="signup()">
+        <ng-container class="FullName">
+          <label for="fullname">FullName</label>
+          <input
+            type="text"
+            id="fullname"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="FullName"
+            [ngClass]="{
+              'border border-danger': FullName?.invalid && FullName?.touched,
+              'border border-primary': FullName?.valid && FullName?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (FullName?.touched && FullName?.hasError("required")) {
+              <p>Full Name is required</p>
+            } @else if (FullName?.getError("HasNumber")) {
+              <p>Name must not contain numbers</p>
+            } @else if (FullName?.getError("minlength")) {
+              <p>Name must be at least 6 characters</p>
+            }
+          </div>
+        </ng-container>
+        <ng-container class="Email">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="Email"
+            [ngClass]="{
+              'border border-danger': Email?.invalid && Email?.touched,
+              'border border-primary': Email?.valid && Email?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (Email?.touched && Email?.hasError("required")) {
+              <p>Email is Required</p>
+            } @else if (Email?.hasError("email")) {
+              <p>Please enter a valid email</p>
+            }
+          </div>
+        </ng-container>
+        <ng-container class="Password">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="Password"
+            [ngClass]="{
+              'border border-danger': Password?.invalid && Password?.touched,
+              'border border-primary': Password?.valid && Password?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (Password?.touched && Password?.hasError("required")) {
+              <p>Password is Required</p>
+            } @else if (Password?.hasError("minlength")) {
+              <p>Password must be at least 8 characters or number.</p>
+            } @else if (
+              UserSignup.hasError("NotConfirm") && ConfirmPassword?.touched
+            ) {
+              <p>Passwords do not match.</p>
+            }
+          </div>
+        </ng-container>
+        <ng-container class="ConfirmPassword">
+          <label for="confirmPassword">ConfirmPassword</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            class="form-control mb-2 ps-3 p-1"
+            formControlName="ConfirmPassword"
+            [ngClass]="{
+              'border border-danger':
+                ConfirmPassword?.invalid && ConfirmPassword?.touched,
+              'border border-primary':
+                ConfirmPassword?.valid && ConfirmPassword?.touched,
+            }"
+          />
+          <div class="validators">
+            @if (
+              ConfirmPassword?.touched && ConfirmPassword?.hasError("required")
+            ) {
+              <p>Confirm Password is required.</p>
+            } @else if (ConfirmPassword?.hasError("minlength")) {
+              <p>Password must be at least 8 characters or number.</p>
+            } @else if (
+              UserSignup.hasError("NotConfirm") && ConfirmPassword?.touched
+            ) {
+              <p>Passwords do not match.</p>
+            }
+          </div>
+        </ng-container>
+        <button
+          class="btn btn-info text-white mb-2 pt-1 pb-2 mt-4 w-100"
+          [disabled]="UserSignup.invalid || loading"
+        >
+          Create Account
+        </button>
+        <p class="dont" routerLink="/login">I have An Account..!</p>
+      </form>
+    </div>
+  } @else {
+    <div class="d-felx g-3 text-center">
+      <app-spinner></app-spinner>
+    </div>
+  }
+</section>
